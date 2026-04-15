@@ -14,7 +14,8 @@ async function main() {
     "Você deve analisar se o atendente foi amigavel",
     "Você deve analisar se o atendente tem uma boa comunicação em termos de palavras e portugues",
     "Você deve analisar se o atendente consegiu vender",
-    "Você deve analisar se o cliente vendeu mais de um produto"
+    "Você deve analisar se o cliente vendeu mais de um produto",
+    "Você deve analisar se o vendedor foi direto ao ponto"
   ]})
 
   console.log("Resultado do workflow:", res.results)

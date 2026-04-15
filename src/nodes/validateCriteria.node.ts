@@ -36,14 +36,14 @@ async function analyzeCriterionAcrossChunks(
         ${summary}
 
         Provide:
-        1. CRITERION_MET: true if this part of the conversation meets the criterion
-        2. EVIDENCE: brief explanation (max 50 words)
-        3. SCORE: 0-10 for this specific part
+        1. CRITERION_MET: true if this part meets the criterion
+        2. EVIDENCE: brief explanation in ONE sentence (max 20 words)
+        3. SCORE: 0-10 for this part
 
         Respond in JSON format:
         {
             "criterionMet": true/false,
-            "evidence": "explanation",
+            "evidence": "one sentence explanation",
             "score": 0-10
         }
         `);
@@ -80,17 +80,23 @@ async function analyzeCriterionAcrossChunks(
     const metCount = chunkAnalyses.filter(ca => ca.criterionMet).length;
     const overallMet = metCount > chunkAnalyses.length / 2; // Maioria dos chunks
 
-    // Gera feedback agregado
-    const positiveChunks = chunkAnalyses.filter(ca => ca.criterionMet);
-    const negativeChunks = chunkAnalyses.filter(ca => !ca.criterionMet);
-
+    // Feedback curto e direto (max 2 frases)
     let feedback = "";
     if (overallMet) {
-        feedback = `Critério atendido em ${metCount}/${chunkAnalyses.length} partes da conversa. `;
-        feedback += positiveChunks.map(ca => `Parte ${ca.chunkIndex + 1}: ${ca.evidence}`).join(". ");
+        const bestChunks = chunkAnalyses
+            .filter(ca => ca.criterionMet)
+            .slice(0, 2);
+        feedback = `Atendido em ${metCount}/${chunkAnalyses.length} partes. ${bestChunks.map(ca => ca.evidence).join(". ")}`;
     } else {
-        feedback = `Critério NÃO atendido na maior parte da conversa (${metCount}/${chunkAnalyses.length} partes). `;
-        feedback += negativeChunks.map(ca => `Parte ${ca.chunkIndex + 1}: ${ca.evidence}`).join(". ");
+        const worstChunks = chunkAnalyses
+            .filter(ca => !ca.criterionMet)
+            .slice(0, 2);
+        feedback = `Não atendido (${metCount}/${chunkAnalyses.length}). ${worstChunks.map(ca => ca.evidence).join(". ")}`;
+    }
+
+    // Trunca se ainda estiver muito longo
+    if (feedback.length > 200) {
+        feedback = feedback.substring(0, 197) + "...";
     }
 
     return {

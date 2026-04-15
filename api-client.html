@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agente de Análise de Conversas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .criteria-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .criteria-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .criteria-input input {
+            flex: 1;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-danger {
+            background: #ff4444;
+            color: white;
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .btn-danger:hover {
+            background: #cc0000;
+        }
+
+        .results {
+            margin-top: 30px;
+        }
+
+        .result-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .result-item.success {
+            border-left-color: #10b981;
+            background: #f0fdf4;
+        }
+
+        .result-item.failure {
+            border-left-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .result-criteria {
+            font-weight: 600;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .result-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .result-status.passed {
+            background: #10b981;
+            color: white;
+        }
+
+        .result-status.failed {
+            background: #ef4444;
+            color: white;
+        }
+
+        .result-score {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .result-feedback {
+            color: #666;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .overall-score {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .overall-score-value {
+            font-size: 48px;
+            font-weight: 700;
+        }
+
+        .overall-score-label {
+            font-size: 18px;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .metadata {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .metadata-item {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+
+        .metadata-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .metadata-value {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 Agente de Análise de Conversas</h1>
+
+        <div class="card">
+            <form id="analysisForm">
+                <div class="form-group">
+                    <label for="conversation">Conversa:</label>
+                    <textarea
+                        id="conversation"
+                        name="conversation"
+                        placeholder="Cole a conversa aqui... Cada linha deve ser formatada como: Atendente: mensagem ou Cliente: mensagem"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Critérios de Análise:</label>
+                    <div class="criteria-container" id="criteriaContainer">
+                        <div class="criteria-input">
+                            <input
+                                type="text"
+                                placeholder="Ex: Você deve analisar se o atendente foi amigável"
+                                required
+                            >
+                            <button type="button" class="btn-danger" onclick="removeCriteria(this)">Remover</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-secondary" onclick="addCriteria()" style="margin-top: 10px;">
+                        + Adicionar Critério
+                    </button>
+                </div>
+
+                <button type="submit" class="btn-primary" id="submitBtn">
+                    🚀 Analisar Conversa
+                </button>
+            </form>
+        </div>
+
+        <div id="results" class="results hidden">
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Analisando conversa...</p>
+            </div>
+
+            <div id="error" class="error hidden"></div>
+
+            <div id="successResults" class="hidden">
+                <div class="overall-score">
+                    <div class="overall-score-value" id="overallScoreValue">0.0</div>
+                    <div class="overall-score-label">Score Geral</div>
+                    <div class="overall-score-label" id="overallFeedback"></div>
+                    <div class="metadata">
+                        <div class="metadata-item">
+                            <div class="metadata-label">Tempo de Processamento</div>
+                            <div class="metadata-value" id="processingTime">0ms</div>
+                        </div>
+                        <div class="metadata-item">
+                            <div class="metadata-label">Chunks Processados</div>
+                            <div class="metadata-value" id="chunksProcessed">0</div>
+                        </div>
+                        <div class="metadata-item">
+                            <div class="metadata-label">Mensagens Originais</div>
+                            <div class="metadata-value" id="originalMessages">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="resultsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let criteriaCount = 1;
+
+        function addCriteria() {
+            criteriaCount++;
+            const container = document.getElementById('criteriaContainer');
+            const div = document.createElement('div');
+            div.className = 'criteria-input';
+            div.innerHTML = `
+                <input
+                    type="text"
+                    placeholder="Ex: Você deve analisar se o atendente conseguiu vender"
+                    required
+                >
+                <button type="button" class="btn-danger" onclick="removeCriteria(this)">Remover</button>
+            `;
+            container.appendChild(div);
+        }
+
+        function removeCriteria(button) {
+            const container = document.getElementById('criteriaContainer');
+            if (container.children.length > 1) {
+                button.parentElement.remove();
+            }
+        }
+
+        document.getElementById('analysisForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const conversation = document.getElementById('conversation').value;
+            const criteriaInputs = document.querySelectorAll('#criteriaContainer input');
+            const criteria = Array.from(criteriaInputs).map(input => input.value).filter(v => v.trim());
+
+            if (criteria.length === 0) {
+                alert('Adicione pelo menos um critério de análise');
+                return;
+            }
+
+            // Show loading
+            document.getElementById('results').classList.remove('hidden');
+            document.getElementById('loading').classList.remove('hidden');
+            document.getElementById('error').classList.add('hidden');
+            document.getElementById('successResults').classList.add('hidden');
+            document.getElementById('submitBtn').disabled = true;
+
+            try {
+                const response = await fetch('http://localhost:3000/api/analyze', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        conversation,
+                        criteria
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Erro na análise');
+                }
+
+                // Show results
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('successResults').classList.remove('hidden');
+
+                // Overall score
+                document.getElementById('overallScoreValue').textContent = data.overallScore.toFixed(1);
+                document.getElementById('overallFeedback').textContent = data.overallFeedback;
+                document.getElementById('processingTime').textContent = `${data.processingTime}ms`;
+                document.getElementById('chunksProcessed').textContent = data.metadata?.chunksProcessed || 0;
+                document.getElementById('originalMessages').textContent = data.metadata?.originalMessages || 0;
+
+                // Results list
+                const resultsList = document.getElementById('resultsList');
+                resultsList.innerHTML = '';
+
+                data.results.forEach((result, index) => {
+                    const resultItem = document.createElement('div');
+                    resultItem.className = `result-item ${result.success ? 'success' : 'failure'}`;
+                    resultItem.innerHTML = `
+                        <div class="result-header">
+                            <div class="result-criteria">${index + 1}. ${result.criteria}</div>
+                            <div class="result-status ${result.success ? 'passed' : 'failed'}">
+                                ${result.success ? '✅ ATENDIDO' : '❌ NÃO ATENDIDO'}
+                            </div>
+                        </div>
+                        <div class="result-score">${result.score.toFixed(1)}/10</div>
+                        <div class="result-feedback">${result.feedback}</div>
+                    `;
+                    resultsList.appendChild(resultItem);
+                });
+
+            } catch (error) {
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('error').classList.remove('hidden');
+                document.getElementById('error').textContent = `Erro: ${error.message}`;
+            } finally {
+                document.getElementById('submitBtn').disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
