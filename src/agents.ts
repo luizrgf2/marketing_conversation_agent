@@ -1,13 +1,19 @@
 import { ChatOpenAI } from "@langchain/openai";
 import { createAgent } from "langchain";
 
+// Configuração do modelo via variáveis de ambiente
+const MODEL_NAME = process.env.MODEL_NAME || "google/gemma-4-e4b";
+const API_KEY = process.env.API_KEY || "";
+const BASE_URL = process.env.BASE_URL || "http://192.168.100.3:1234/v1";
+const TEMPERATURE = parseFloat(process.env.TEMPERATURE || "0.7");
+
 export const model = new ChatOpenAI({
-    model: "google/gemma-4-e4b",
-    apiKey: "",
+    model: MODEL_NAME,
+    apiKey: API_KEY,
     configuration: {
-        baseURL: "http://192.168.100.3:1234/v1"
+        baseURL: BASE_URL
     },
-    temperature: 0.7,
+    temperature: TEMPERATURE,
 })
 
 

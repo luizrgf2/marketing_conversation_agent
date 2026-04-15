@@ -1,0 +1,33 @@
+Eu: Bom dia. TechSolutions, fale.
+Cliente: Oi, tudo bem? Eu vi um anúncio de vocês sobre automação de atendimento e queria saber mais informações.
+Eu: Olha, tá corrido aqui. Qual é o seu orçamento?
+Cliente: Nossa, ainda nem te expliquei o que eu preciso. Eu tenho uma empresa de e-commerce...
+Eu: Escuta, eu não tenho tempo todo dia. Se você não tem orçamento definido, não adianta a gente conversar. Nossa solução é enterprise, não é para microempresa.
+Cliente: Mas minha empresa não é micro. Temos 20 funcionários e um volume alto de atendimentos...
+Eu: 20 funcionários? É, é pequeno. Nossos planos começam em R$ 5.000 mensais, com contrato mínimo de 12 meses. Se não tiver esse budget, perde tempo.
+Cliente: Uau, que caro. Eu não esperava esse valor. Eu estava procurando algo em torno de R$ 1.000.
+Eu: Então já fala que não quer gastar, né? Escuta, de qualidade você paga. Temos concorrentes mais baratos que prometem milagre, mas depois você vai ver que é ruim.
+Cliente: Não precisa ser grosseiro. Eu só estou pesquisando o mercado.
+Eu: Eu não estou sendo rude, estou sendo realista. Vocês todos querem tudo de graça. Qual é o volume de atendimento que vocês têm?
+Cliente: Cerca de 200 solicitações por dia.
+Eu: Só isso? 200? Olha, nossa plataforma é para empresas sérias, com milhares de atendimentos. Pra 200, você contrata qualquer chatbot barato do mercado.
+Cliente: Mas 200 por dia é muito para nós. E nossa equipe está sobrecarregada...
+Eu: Escuta, eu te falo o seguinte: se você quer contratar a gente, ótimo. Mas eu não vou ficar te vendendo serviço. Quer ou não quer?
+Cliente: Eu gostaria de entender melhor como funciona a solução antes de decidir.
+Eu: Já te falei, é uma plataforma de IA que automatiza atendimento. O que mais você quer saber? Não vou te dar uma aula gratuita.
+Cliente: Poderia me mostrar exemplos de resultados com outras empresas?
+Eu: Olha, eu tenho reunião daqui a pouco. Vou te passar o site, você lê lá. Não tenho tempo de pegar casos de sucesso para você.
+Cliente: Tá bom. E sobre o suporte? Como funciona?
+Eu: Suporte é por email, responde em 48 horas. Não temos suporte de WhatsApp nem nada disso. Somos empresa B2B séria.
+Cliente: 48 horas? Mas se eu tiver um problema crítico...
+Eu: Aí você espera. Não somos babá de cliente. Empresas grandes que entendem de tecnologia sabem lidar com isso.
+Cliente: Sinceramente, eu não estou me sentindo confortável com essa abordagem.
+Eu: Então não contrata. Problema nenhum. Eu não vou te implorar para comprar. Tem fila de pessoas esperando por nossa solução.
+Cliente: Tá bom, acho que vou procurar outras opções então.
+Eu: Pois procure. Daqui a um mês você volta chorando que o serviço barato que contratou não funciona. E não te dou motivo pra voltar.
+Cliente: Não precisa ser agressivo. É apenas negócios.
+Eu: Negócio é negócio. Eu não estou aqui pra fazer amizade, estou aqui pra vender. E se você não tem dinheiro e nem visão, não é meu cliente.
+Cliente: Tá bom. Obrigado pelo seu tempo. Boa sorte.
+Eu: Hmph. Qualquer coisa. Tchau.
+Cliente: Até mais.
+Eu: *[desliga]*
