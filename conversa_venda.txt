@@ -1,0 +1,15 @@
+Eu: Olá! Tudo bem? Me chamo Ana, sou consultora da TechSolutions. Como posso ajudar você hoje?
+Cliente: Oi Ana, tudo bem. Estou procurando uma solução para automatizar o atendimento da minha empresa.
+Eu: Que ótimo! A automação de atendimento é exatamente o nosso forte. Antes de tudo, você poderia me contar um pouco sobre o seu negócio? Quantos funcionários vocês têm e qual o volume de atendimento diário?
+Cliente: Somos uma empresa de e-commerce com cerca de 20 funcionários. Recebemos aproximadamente 200 solicitações por dia entre chat, email e telefone.
+Eu: Perfeito! Com esse volume, a automação vai trazer um ganho enorme de produtividade. Nossa plataforma pode reduzir em até 70% o tempo da equipe com atendimentos repetitivos. Vocês já usam alguma ferramenta de automação hoje?
+Cliente: Temos um chatbot básico no site, mas é muito limitado. A maioria das questões ainda precisa ser atendida por humanos.
+Eu: Entendi. Nossa solução é diferente porque usa IA para entender o contexto e resolver problemas complexos, não só responder perguntas frequentes. Posso fazer uma demonstração gratuita para você ver como funcionaria com seus casos reais?
+Cliente: Interessante. Como funciona essa demonstração?
+Eu: É super simples! Você me envia 50 exemplos de atendimentos recentes (sem dados sensíveis dos clientes), e eu configuro um protótipo para você testar durante 7 dias completamente grátis. Assim você vê o resultado na prática antes de decidir.
+Cliente: Hum, parece bom. E qual seria o investimento caso a gente goste do resultado?
+Eu: Nossos planos começam em R$ 997 por mês para empresas do seu porte, e o ROI médio dos nossos clientes é de 3x no primeiro trimestre. Mas isso a gente conversa depois de você validar o resultado na demo, sem compromisso. O que acha de começarmos pelo teste gratuito?
+Cliente: Tá certo, Ana. Pode enviar o email que eu te encaminho os exemplos ainda hoje.
+Eu: Perfeito! Meu email é ana@techsolutions.com. Assim que receber os dados, retorno em até 24 horas com sua demo personalizada. Foi um prazer conversar com você, e qualquer dúvida pode me chamar!
+Cliente: Obrigada, até logo!
+Eu: Até logo! Tenha um ótimo dia.
